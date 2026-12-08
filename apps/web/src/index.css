@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --space-black: #040A07;
+    --forest-obsidian: #08150E;
+    --forest-elevated: #0E2318;
+    --emerald-luminous: #34D399;
+    --gold-sacred: #F5D061;
+    --ivory-soft: #F4F6F0;
+  }
+
+  html {
+    background-color: #040A07;
+    color: #F4F6F0;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #040A07;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+}
+
+.font-condensed-hero {
+  font-family: 'Oswald', 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-serif-luxury {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-sans-clean {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Nocturnal Luxury Botanical Surfaces */
+.botanical-card {
+  background: linear-gradient(165deg, rgba(13, 30, 22, 0.85) 0%, rgba(6, 15, 11, 0.94) 100%);
+  border: 1px solid rgba(52, 211, 153, 0.14);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease;
+}
+
+.botanical-card:hover {
+  border-color: rgba(52, 211, 153, 0.38);
+  box-shadow: 0 28px 70px -18px rgba(16, 185, 129, 0.22);
+}
+
+.glass-hero-card {
+  background: rgba(8, 21, 14, 0.74);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(52, 211, 153, 0.22);
+  box-shadow: 0 22px 50px -16px rgba(0, 0, 0, 0.75);
+}
+
+.glass-botanical {
+  background: rgba(4, 10, 7, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(52, 211, 153, 0.12);
+}
+
+.forest-panel {
+  background: linear-gradient(160deg, #06130D 0%, #0A1E15 55%, #030906 100%);
+  color: #F4F6F0;
+  border-top: 1px solid rgba(52, 211, 153, 0.12);
+  border-bottom: 1px solid rgba(52, 211, 153, 0.12);
+}
+
+@keyframes leaf-sway {
+  0%, 100% {
+    transform: rotate(-3deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(3deg) translateY(-6px);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-leaf-sway {
+  transform-origin: center center;
+  animation: leaf-sway 5.2s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 24s linear infinite;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #040A07;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(52, 211, 153, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(52, 211, 153, 0.55);
+}
+
+.modal-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 24px;
+}
+
+.modal-scroll::-webkit-scrollbar-thumb {
+  background: rgba(52, 211, 153, 0.35);
+  border-radius: 9999px;
+}

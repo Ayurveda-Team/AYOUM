@@ -1,0 +1,92 @@
+// Future-ready Prisma schema for AYOUM
+// Database integration is deferred by design — currently backed by InMemoryEcosystemRepository.
+// When ready to connect PostgreSQL:
+//   1. Set DATABASE_URL in apps/api/.env
+//   2. Install prisma & @prisma/client
+//   3. Run `pnpm --filter @ayoum/api prisma migrate dev`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum DoshaType {
+  VATA
+  PITTA
+  KAPHA
+  TRIDOSHIC
+  UNKNOWN
+}
+
+enum ApplicationStatus {
+  RECEIVED
+  QUEUED_FOR_REVIEW
+  VERIFIED
+  REJECTED
+}
+
+model WaitlistLead {
+  id                String   @id @default(cuid())
+  fullName          String
+  email             String   @unique
+  phone             String?
+  city              String?
+  primaryGoal       String?
+  preferredLanguage String   @default("English")
+  whatsappOptIn     Boolean  @default(true)
+  createdAt         DateTime @default(now())
+}
+
+model VaidyaApplication {
+  id                 String            @id @default(cuid())
+  fullName           String
+  email              String            @unique
+  phone              String
+  qualification      String
+  registrationNumber String
+  yearsExperience    Int
+  specializations    String[]
+  city               String
+  languages          String[]
+  status             ApplicationStatus @default(QUEUED_FOR_REVIEW)
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+}
+
+model ClinicPartnerApplication {
+  id                String            @id @default(cuid())
+  clinicName        String
+  contactName       String
+  email             String            @unique
+  phone             String
+  city              String
+  practitionerCount Int
+  monthlyPatients   String?
+  interestedModules String[]
+  status            ApplicationStatus @default(QUEUED_FOR_REVIEW)
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+}
+
+model WellnessProgram {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  category    String
+  description String
+  durationDays Int     @default(90)
+  plantPoints Int      @default(500)
+  createdAt   DateTime @default(now())
+}
+
+model PlantPointLedger {
+  id        String   @id @default(cuid())
+  userId    String
+  points    Int
+  reason    String
+  createdAt DateTime @default(now())
+}

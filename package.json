@@ -1,0 +1,17 @@
+{
+  "name": "ayoum-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AYOUM — The Operating System for Global Preventive Wellness",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @ayoum/web --filter @ayoum/api dev",
+    "dev:web": "pnpm --filter @ayoum/web dev",
+    "dev:api": "pnpm --filter @ayoum/api dev",
+    "build": "pnpm --filter @ayoum/shared build && pnpm --filter @ayoum/api build && pnpm --filter @ayoum/web build",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  }
+}
