@@ -10,6 +10,9 @@ import type {
 } from '@ayoum/shared';
 
 const API_BASE = import.meta.env.VITE_API_URL ?? '';
+const MAX_WAITLIST_UPLOAD_BYTES = 4 * 1024 * 1024;
+const WAITLIST_UPLOAD_TOO_LARGE_MESSAGE =
+  'Selected files are too large. Please reduce their combined size to under 4 MB and try again.';
 
 const FALLBACK_SNAPSHOT: EcosystemSnapshot = {
   waitlistCount: 14820,
@@ -71,6 +74,17 @@ export async function submitWaitlist(
 ): Promise<ApiResponse<SubmissionRecord<WaitlistSignupInput>>> {
   const referenceId = createLocalId('wl');
   const body = new FormData();
+  const totalFileBytes = Object.values(input.applicationDetails ?? {}).reduce<number>(
+    (total, value) => total + (value instanceof File ? value.size : 0),
+    0,
+  );
+  if (totalFileBytes > MAX_WAITLIST_UPLOAD_BYTES) {
+    return {
+      ok: false,
+      error: { code: 'UPLOAD_TOO_LARGE', message: WAITLIST_UPLOAD_TOO_LARGE_MESSAGE },
+    };
+  }
+
   body.append('referenceId', referenceId);
   body.append('joinType', input.joinType);
   body.append('fullName', input.fullName);
@@ -92,6 +106,23 @@ export async function submitWaitlist(
       method: 'POST',
       body,
     });
+
+    if (response.status === 413) {
+      return {
+        ok: false,
+        error: { code: 'UPLOAD_TOO_LARGE', message: WAITLIST_UPLOAD_TOO_LARGE_MESSAGE },
+      };
+    }
+
+    if (!response.headers.get('content-type')?.includes('application/json')) {
+      return {
+        ok: false,
+        error: {
+          code: 'INVALID_SERVER_RESPONSE',
+          message: `Unable to submit the form (HTTP ${response.status}). Please try again.`,
+        },
+      };
+    }
 
     const json = (await response.json()) as { success?: boolean; message?: string };
     if (!response.ok || !json.success) {
