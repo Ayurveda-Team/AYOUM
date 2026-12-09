@@ -10,13 +10,6 @@ import type {
 } from '@ayoum/shared';
 
 const API_BASE = import.meta.env.VITE_API_URL ?? '';
-const QWIKMAILER_FORMS_BASE = 'https://api.qwikmailer.in/v1/forms';
-const QWIKMAILER_PRACTITIONER_FORM_ID =
-  import.meta.env.VITE_QWIKMAILER_PRACTITIONER_FORM_ID ??
-  '54862868-b853-4048-966c-368ccaf78dd5';
-const QWIKMAILER_VOLUNTEER_FORM_ID =
-  import.meta.env.VITE_QWIKMAILER_VOLUNTEER_FORM_ID ??
-  'e8c8086e-8afb-49af-8e93-c04851c24f96';
 
 const FALLBACK_SNAPSHOT: EcosystemSnapshot = {
   waitlistCount: 14820,
@@ -76,48 +69,27 @@ export async function fetchEcosystemSnapshot(): Promise<ApiResponse<EcosystemSna
 export async function submitWaitlist(
   input: WaitlistSignupInput,
 ): Promise<ApiResponse<SubmissionRecord<WaitlistSignupInput>>> {
-  const formId =
-    input.joinType === 'volunteer'
-      ? QWIKMAILER_VOLUNTEER_FORM_ID
-      : QWIKMAILER_PRACTITIONER_FORM_ID;
-
   const referenceId = createLocalId('wl');
-
-  const data: Record<string, string> = {
-    referenceId,
-    fullName: input.fullName,
-    email: input.email,
-    ...(input.phone ? { phone: input.phone } : {}),
-  };
-  const files: Array<[string, File]> = [];
-
-  if (input.applicationDetails) {
-    for (const [key, value] of Object.entries(input.applicationDetails)) {
-      if (value instanceof File) {
-        files.push([key, value]);
-      } else if (value !== null && value !== undefined && value !== '') {
-        data[key] = String(value);
-      }
-    }
-  }
+  const body = new FormData();
+  body.append('referenceId', referenceId);
+  body.append('joinType', input.joinType);
+  body.append('fullName', input.fullName);
+  body.append('email', input.email);
+  if (input.phone) body.append('phone', input.phone);
 
   try {
-    // Record a form view in QwikMailer so each submission counts at least 1 view
-    await fetch(`${QWIKMAILER_FORMS_BASE}/${formId}/public`).catch(() => undefined);
-
-    const body = files.length > 0 ? new FormData() : JSON.stringify({ data });
-    if (body instanceof FormData) {
-      for (const [key, value] of Object.entries(data)) {
-        body.append(key, value);
-      }
-      for (const [key, file] of files) {
-        body.append(key, file, file.name);
+    if (input.applicationDetails) {
+      for (const [key, value] of Object.entries(input.applicationDetails)) {
+        if (value instanceof File) {
+          body.append(key, value, value.name);
+        } else if (value !== null && value !== undefined && value !== '') {
+          body.append(key, String(value));
+        }
       }
     }
 
-    const response = await fetch(`${QWIKMAILER_FORMS_BASE}/${formId}/submit`, {
+    const response = await fetch(`${API_BASE}/api/v1/waitlist/submit`, {
       method: 'POST',
-      ...(body instanceof FormData ? {} : { headers: { 'Content-Type': 'application/json' } }),
       body,
     });
 
