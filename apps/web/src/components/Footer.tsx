@@ -24,12 +24,33 @@ export function Footer() {
     : ECOSYSTEM_LINKS;
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-[#030806] px-6 pt-16 pb-10 sm:px-10">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 h-48 w-[640px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(52,211,153,0.12),transparent_70%)] blur-2xl"
-      />
+    <footer
+      className={`relative overflow-hidden border-t border-white/10 bg-[#030806] px-6 sm:px-10 ${
+        compactPage ? 'py-3' : 'pt-16 pb-10'
+      }`}
+    >
+      {!compactPage && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-0 h-48 w-[640px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(52,211,153,0.12),transparent_70%)] blur-2xl"
+        />
+      )}
 
+      {compactPage ? (
+        <div className="relative z-10 mx-auto flex max-w-7xl items-center justify-between gap-4">
+          <p className="overflow-hidden text-ellipsis whitespace-nowrap text-xs text-[#9BB0A3]">
+            © {new Date().getFullYear()} {FINAL_REVEAL_SECTION.brand} ·{' '}
+            {FINAL_REVEAL_SECTION.closingFooterLine.replace('AYOUM - ', '')}
+          </p>
+          <a
+            href="#home"
+            aria-label="Back to top"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#07130D] text-emerald-300 transition-colors hover:border-emerald-400"
+          >
+            <ArrowUp className="h-3.5 w-3.5" />
+          </a>
+        </div>
+      ) : (
       <div className="relative z-10 mx-auto max-w-7xl">
         <div className="grid gap-12 border-b border-white/10 pb-12 lg:grid-cols-12">
           {/* Brand Column with Logo Crest & Name */}
@@ -146,6 +167,7 @@ export function Footer() {
           </div>
         </div>
       </div>
+      )}
     </footer>
   );
 }
