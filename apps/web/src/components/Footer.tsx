@@ -15,6 +15,14 @@ const ECOSYSTEM_LINKS = [
 ];
 
 export function Footer() {
+  const compactPage = window.location.pathname !== '/full';
+  const ecosystemLinks = compactPage
+    ? [
+        { label: 'Founding Benefits', href: '#founding-benefits' },
+        { label: 'Apply', href: '#founding-apply' },
+      ]
+    : ECOSYSTEM_LINKS;
+
   return (
     <footer className="relative overflow-hidden border-t border-white/10 bg-[#030806] px-6 pt-16 pb-10 sm:px-10">
       <div
@@ -54,12 +62,12 @@ export function Footer() {
           </div>
 
           {/* Ecosystem Navigation Links */}
-          <div className="lg:col-span-3">
+          <div className={compactPage ? 'lg:col-span-7' : 'lg:col-span-3'}>
             <p className="text-[11px] font-semibold tracking-[0.22em] text-emerald-300 uppercase">
               {FINAL_REVEAL_SECTION.brand}
             </p>
             <ul className="mt-4 space-y-2.5">
-              {ECOSYSTEM_LINKS.map((link) => (
+              {ecosystemLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
@@ -74,49 +82,51 @@ export function Footer() {
           </div>
 
           {/* Core Ecosystem Platforms */}
-          <div className="lg:col-span-4">
-            <p className="text-[11px] font-semibold tracking-[0.22em] text-amber-300 uppercase">
-              {FINAL_REVEAL_SECTION.tagline}
-            </p>
-            <div className="mt-4 divide-y divide-white/10 overflow-hidden rounded-2xl border border-white/10 bg-[#07130D]/75">
-              <a
-                href="#roots"
-                className="flex items-start gap-3.5 px-4 py-3.5 transition-colors hover:bg-emerald-400/8"
-              >
-                <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
-                <div>
-                  <p className="text-xs font-semibold text-[#F4F6F0]">WhatsApp Wellness Network</p>
-                  <p className="mt-0.5 text-[11px] text-[#9BB0A3]">No app required. Just WhatsApp.</p>
-                </div>
-              </a>
+          {!compactPage && (
+            <div className="lg:col-span-4">
+              <p className="text-[11px] font-semibold tracking-[0.22em] text-amber-300 uppercase">
+                {FINAL_REVEAL_SECTION.tagline}
+              </p>
+              <div className="mt-4 divide-y divide-white/10 overflow-hidden rounded-2xl border border-white/10 bg-[#07130D]/75">
+                <a
+                  href="#roots"
+                  className="flex items-start gap-3.5 px-4 py-3.5 transition-colors hover:bg-emerald-400/8"
+                >
+                  <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
+                  <div>
+                    <p className="text-xs font-semibold text-[#F4F6F0]">WhatsApp Wellness Network</p>
+                    <p className="mt-0.5 text-[11px] text-[#9BB0A3]">No app required. Just WhatsApp.</p>
+                  </div>
+                </a>
 
-              <a
-                href="#clinicos"
-                className="flex items-start gap-3.5 px-4 py-3.5 transition-colors hover:bg-emerald-400/8"
-              >
-                <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
-                <div>
-                  <p className="text-xs font-semibold text-[#F4F6F0]">
-                    {CLINICOS_SECTION.productName}
-                  </p>
-                  <p className="mt-0.5 text-[11px] text-[#9BB0A3]">{CLINICOS_SECTION.subheadline}</p>
-                </div>
-              </a>
+                <a
+                  href="#clinicos"
+                  className="flex items-start gap-3.5 px-4 py-3.5 transition-colors hover:bg-emerald-400/8"
+                >
+                  <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+                  <div>
+                    <p className="text-xs font-semibold text-[#F4F6F0]">
+                      {CLINICOS_SECTION.productName}
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-[#9BB0A3]">{CLINICOS_SECTION.subheadline}</p>
+                  </div>
+                </a>
 
-              <a
-                href="#ayurcoach"
-                className="flex items-start gap-3.5 px-4 py-3.5 transition-colors hover:bg-emerald-400/8"
-              >
-                <BrainCircuit className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
-                <div>
-                  <p className="text-xs font-semibold text-[#F4F6F0]">{AYURCOACH_SECTION.eyebrow}</p>
-                  <p className="mt-0.5 text-[11px] text-[#9BB0A3]">
-                    {AYURCOACH_SECTION.headline} {AYURCOACH_SECTION.availability}
-                  </p>
-                </div>
-              </a>
+                <a
+                  href="#ayurcoach"
+                  className="flex items-start gap-3.5 px-4 py-3.5 transition-colors hover:bg-emerald-400/8"
+                >
+                  <BrainCircuit className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
+                  <div>
+                    <p className="text-xs font-semibold text-[#F4F6F0]">{AYURCOACH_SECTION.eyebrow}</p>
+                    <p className="mt-0.5 text-[11px] text-[#9BB0A3]">
+                      {AYURCOACH_SECTION.headline} {AYURCOACH_SECTION.availability}
+                    </p>
+                  </div>
+                </a>
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
         {/* Bottom Signature & Back-to-Top Strip */}

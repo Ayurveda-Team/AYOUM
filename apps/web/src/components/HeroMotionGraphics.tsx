@@ -16,6 +16,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface HeroMotionGraphicsProps {
   onOpenModal: (role: IntakeRole) => void;
+  exploreHref?: string;
 }
 
 interface BurstSpice {
@@ -88,7 +89,10 @@ const BURST_SPICES: BurstSpice[] = [
   { src: '/images/hero/pepper-single-1.png', alt: '', wClass: 'w-[3.5%]', zClass: 'z-30', openX: -108, openY: 28, openScale: 0.86, openRot: -15, orbitX: -172, orbitY: 56, orbitScale: 1.0, orbitRot: -55, delay: 0.63, driftX: 8, driftY: -7, driftRot: 24, duration: 3.5 },
 ];
 
-export function HeroMotionGraphics({ onOpenModal }: HeroMotionGraphicsProps) {
+export function HeroMotionGraphics({
+  onOpenModal,
+  exploreHref = '#problem',
+}: HeroMotionGraphicsProps) {
   const outerPinRef = useRef<HTMLElement | null>(null);
   const progressRef = useRef(0);
 
@@ -498,7 +502,7 @@ export function HeroMotionGraphics({ onOpenModal }: HeroMotionGraphicsProps) {
               Partner Your Clinic
             </button>
             <a
-              href="#problem"
+              href={exploreHref}
               className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-[#040A07]/75 px-5 py-2.5 text-xs font-medium text-emerald-300 backdrop-blur-md hover:border-emerald-400"
             >
               Explore ↓

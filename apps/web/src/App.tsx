@@ -12,6 +12,7 @@ import { AyoumPlantPointsSection } from './components/AyoumPlantPointsSection';
 import { AyoumProblemSection } from './components/AyoumProblemSection';
 import { AyoumRootsSection } from './components/AyoumRootsSection';
 import { Footer } from './components/Footer';
+import { FoundingMembersSection } from './components/FoundingMembersSection';
 import { HeroMotionGraphics } from './components/HeroMotionGraphics';
 import { IntakeModal } from './components/IntakeModal';
 import { MagneticCursor } from './components/MagneticCursor';
@@ -24,6 +25,7 @@ export function App() {
   const [modalOpen, setModalOpen] = useState(false);
   const [modalRole, setModalRole] = useState<IntakeRole>('waitlist');
   const lenisRef = useRef<Lenis | null>(null);
+  const compactPage = window.location.pathname !== '/full';
 
   const refreshEcosystem = () => {
     void fetchEcosystemSnapshot();
@@ -63,14 +65,23 @@ export function App() {
       <Navbar onOpenModal={openModal} />
 
       <main>
-        <HeroMotionGraphics onOpenModal={openModal} />
-        <AyoumProblemSection />
-        <AyoumRootsSection />
-        <AyoumClinicOSSection onOpenModal={openModal} />
-        <AyoumAyurCoachSection />
-        <AyoumPlantPointsSection />
-        <AyoumNetworkEffectSection />
-        <AyoumGlobalVisionSection />
+        <HeroMotionGraphics
+          onOpenModal={openModal}
+          exploreHref={compactPage ? '#founding-members' : undefined}
+        />
+        {compactPage ? (
+          <FoundingMembersSection />
+        ) : (
+          <>
+            <AyoumProblemSection />
+            <AyoumRootsSection />
+            <AyoumClinicOSSection onOpenModal={openModal} />
+            <AyoumAyurCoachSection />
+            <AyoumPlantPointsSection />
+            <AyoumNetworkEffectSection />
+            <AyoumGlobalVisionSection />
+          </>
+        )}
         <AyoumFinalRevealSection onOpenModal={openModal} />
       </main>
 

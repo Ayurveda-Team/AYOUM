@@ -17,6 +17,13 @@ const LEFT_LINKS = [
 export function Navbar({ onOpenModal }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const compactPage = window.location.pathname !== '/full';
+  const leftLinks = compactPage
+    ? [
+        { label: 'Founding Benefits', href: '#founding-benefits' },
+        { label: 'Apply', href: '#founding-apply' },
+      ]
+    : LEFT_LINKS;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -36,7 +43,7 @@ export function Navbar({ onOpenModal }: NavbarProps) {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 sm:px-10">
         {/* Left Navigation Links */}
         <nav className="hidden items-center gap-6 lg:flex">
-          {LEFT_LINKS.map((link) => (
+          {leftLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
@@ -66,18 +73,22 @@ export function Navbar({ onOpenModal }: NavbarProps) {
 
         {/* Right Actions */}
         <div className="flex items-center gap-4">
-          <a
-            href="#network-effect"
-            className="hidden text-xs font-medium tracking-[0.06em] text-[#D7E3DC]/80 hover:text-emerald-300 sm:inline-block"
-          >
-            Network Effect
-          </a>
-          <a
-            href="#vision"
-            className="hidden text-xs font-medium tracking-[0.06em] text-[#D7E3DC]/80 hover:text-emerald-300 sm:inline-block"
-          >
-            Global Vision
-          </a>
+          {!compactPage && (
+            <a
+              href="#network-effect"
+              className="hidden text-xs font-medium tracking-[0.06em] text-[#D7E3DC]/80 hover:text-emerald-300 sm:inline-block"
+            >
+              Network Effect
+            </a>
+          )}
+          {!compactPage && (
+            <a
+              href="#vision"
+              className="hidden text-xs font-medium tracking-[0.06em] text-[#D7E3DC]/80 hover:text-emerald-300 sm:inline-block"
+            >
+              Global Vision
+            </a>
+          )}
 
           <button
             type="button"
@@ -112,9 +123,13 @@ export function Navbar({ onOpenModal }: NavbarProps) {
         <div className="mx-4 mt-3 rounded-2xl border border-emerald-400/20 bg-[#06130D]/95 p-5 shadow-2xl backdrop-blur-lg lg:hidden">
           <div className="flex flex-col gap-3">
             {[
-              ...LEFT_LINKS,
-              { label: 'Network Effect', href: '#network-effect' },
-              { label: 'Global Vision', href: '#vision' },
+              ...leftLinks,
+              ...(!compactPage
+                ? [
+                    { label: 'Network Effect', href: '#network-effect' },
+                    { label: 'Global Vision', href: '#vision' },
+                  ]
+                : []),
             ].map((link) => (
               <a
                 key={link.href}
